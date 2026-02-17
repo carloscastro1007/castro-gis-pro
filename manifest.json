@@ -1,0 +1,23 @@
+{
+  "name": "Castro GIS PRO",
+  "short_name": "CastroGIS",
+  "description": "Aplicación profesional para conversión y cálculo topográfico con soporte WGS84 y MAGNA.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111111",
+  "theme_color": "#00c3ff",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

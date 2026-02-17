@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>CASTRO GIS PRO</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.0/proj4.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+
+<style>
+body{margin:0;font-family:Arial;background:#0f172a;color:white}
+.panel{background:#1e293b;padding:15px;margin:10px;border-radius:10px}
+select,textarea,input,button{margin:5px;width:100%;padding:6px}
+textarea{height:120px}
+button{background:#2563eb;color:white;border:none;border-radius:5px;cursor:pointer}
+button:hover{background:#1d4ed8}
+#map{height:400px;margin:10px;border-radius:10px}
+#pantallaLicencia{padding:30px;text-align:center}
+#infoBox,#ayudaBox{display:none;background:#111827;padding:15px;margin:10px;border-radius:10px}
+</style>
+</head>
+<body>
+
+<div id="pantallaLicencia">
+<h2>Activación de Licencia</h2>
+<p>Device ID: <span id="deviceID"></span></p>
+<select id="tipoLicencia">
+<option value="demo">Demo</option>
+<option value="mensual">Mensual</option>
+<option value="anual">Anual</option>
+</select>
+<input type="text" id="claveInput" placeholder="Clave (solo mensual/anual)">
+<button id="btnActivar">Activar</button>
+</div>
+
+<div id="appContenido" style="display:none">
+
+<div class="panel">
+<h3>Sistema de Entrada</h3>
+<h7>Seleccionar ↓</h7>
+<select id="epsgOrigen">
+<option value="EPSG:4326">WGS84</option>
+<option value="EPSG:3116">MAGNA Origen Nacional</option>
+<option value="EPSG:21896">MAGNA Bogotá</option>
+</select>
+
+<select id="formatoEntrada">
+<option value="DD">DD</option>
+<option value="DM">DM</option>
+<option value="DMS">DMS</option>
+</select>
+
+<select id="ordenEntrada">
+<option value="XY">X,Y</option>
+<option value="YX">Y,X</option>
+</select>
+</div>
+
+
+<div class="panel">
+<h3>Entrada de Coordenadas</h3>
+<input type="file" id="fileInput">
+<textarea id="txtIngresadas" placeholder="Pegue coordenadas aquí"></textarea>
+
+
+<div class="panel">
+<h3>Sistema de Salida</h3>
+<h7>Seleccionar ↓</h7>
+<select id="epsgDestino">
+<option value="EPSG:4326">WGS84</option>
+<option value="EPSG:3116">MAGNA Origen Nacional</option>
+<option value="EPSG:21896">MAGNA Bogotá</option>
+</select>
+
+<select id="formatoSalida">
+<option value="DD">DD</option>
+<option value="DM">DM</option>
+<option value="DMS">DMS</option>
+</select>
+</div>
+<button id="btnConvertir">Convertir</button>
+<h3>Coordenadas Convertidas</h3>
+<textarea id="txtConvertidas" readonly></textarea>
+
+
+<button id="btnCalcular">Calcular y Dibujar</button>
+<div id="resultado"></div>
+<div id="map"></div>
+
+
+
+
+<button id="btnPDF">Exportar PDF</button>
+
+
+<button id="btnDXF">Exportar DXF</button>
+<button id="btnKML">Exportar KML</button>
+<button id="btnExportTXT">Exportar TXT</button>
+<button id="btnInfo">Info</button>
+<button id="btnAyuda">Ayuda</button>
+</div>
+
+
+<div id="infoBox">
+CASTRO GIS PRO — Cálculo topográfico profesional en MAGNA-SIRGAS.<br>
+Carlos A. Castro Cel 3126162130.<br>
+</div>
+
+<div id="ayudaBox">
+1. Seleccione sistema entrada.<br>
+2. Pegue o importe coordenadas.<br>
+3. Seleccione sistema de Salida.<br>
+3. Convierta.<br>
+4. Calcule y exporte.
+</div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
